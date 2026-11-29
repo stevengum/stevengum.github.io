@@ -1,4 +1,5 @@
-# Pinned repositories from github.com/stevengum, in pinned order.
+# Pinned repositories from github.com/stevengum, in pinned order,
+# plus microsoft/botbuilder-python (not pinned) to show its PyPI downloads.
 - name: microsoft/botbuilder-js
   url: https://github.com/microsoft/botbuilder-js
   contributions_url: https://github.com/microsoft/botbuilder-js/pulls?q=is%3Apr+author%3Astevengum
@@ -14,6 +15,13 @@
   role: Contributor
   summary: >-
     Bot Framework SDK for .NET. Contributed to the C# SDK libraries.
+- name: microsoft/botbuilder-python
+  url: https://github.com/microsoft/botbuilder-python
+  contributions_url: https://github.com/microsoft/botbuilder-python/pulls?q=is%3Apr+author%3Astevengum
+  language: Python
+  role: Contributor
+  summary: >-
+    Bot Framework SDK for Python. Contributed to the Python SDK libraries.
 - name: microsoft/BotBuilder-Samples
   url: https://github.com/microsoft/BotBuilder-Samples
   contributions_url: https://github.com/microsoft/BotBuilder-Samples/pulls?q=is%3Apr+author%3Astevengum
