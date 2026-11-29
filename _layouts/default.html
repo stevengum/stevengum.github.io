@@ -9,11 +9,32 @@
 </head>
 
 <body>
-    <main class="page">
+    <a class="skip-link" href="#content">Skip to content</a>
+{%- if page.sections %}
+    <nav class="side-nav" id="side-nav" aria-label="Page sections">
+        <div class="side-nav-bar">
+            <a class="side-nav-name" href="#top">{{ site.title }}</a>
+            <button class="side-nav-toggle" type="button" aria-expanded="false" aria-controls="side-nav-list" hidden>
+                <span aria-hidden="true">&#9776;</span> Sections
+            </button>
+        </div>
+        <ul class="side-nav-list" id="side-nav-list">
+            {%- for section in page.sections %}
+            <li><a href="#{{ section.id }}">{{ section.title }}</a></li>
+            {%- endfor %}
+        </ul>
+    </nav>
+{%- endif %}
+    <div class="content" id="top">
+        <main class="page" id="content">
 {{ content }}
-    </main>
-    <footer class="site-footer">
-        <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
-    </footer>
+        </main>
+        <footer class="site-footer">
+            <p>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</p>
+        </footer>
+    </div>
+{%- if page.sections %}
+    <script src="{{ '/static/nav.js' | relative_url }}" defer></script>
+{%- endif %}
 </body>
 </html>
