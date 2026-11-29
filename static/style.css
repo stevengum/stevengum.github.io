@@ -126,33 +126,118 @@ a {
     list-style: none;
 }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-    gap: 16px;
+.projects-table {
+    width: 100%;
+    border-collapse: collapse;
 }
 
-.card {
-    padding: 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+.projects-table thead th {
+    padding: 0 0 8px;
+    font-size: 0.875rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
 }
 
-.card h3 {
+.projects-table thead th:first-child {
+    width: 58%;
+}
+
+.projects-table tbody th,
+.projects-table td {
+    padding: 16px 0;
+    text-align: left;
+    font-weight: normal;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+.projects-table td {
+    padding-left: 24px;
+}
+
+.projects-table h3 {
     margin: 0 0 4px;
     font-size: 1rem;
     overflow-wrap: anywhere;
 }
 
-.card .meta {
+.projects-table p {
     margin: 0 0 8px;
+}
+
+.projects-table p:last-child {
+    margin: 0;
+}
+
+.projects-table .meta {
     font-size: 0.875rem;
     color: var(--muted);
 }
 
-.card p:last-child {
+.download-stats {
     margin: 0;
+    font-size: 0.9375rem;
+}
+
+.download-stats div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+    padding: 2px 0;
+}
+
+.download-stats dt {
+    color: var(--muted);
+}
+
+.download-stats dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.download-stats dd .muted {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: normal;
+}
+
+@media (max-width: 560px) {
+    .projects-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .projects-table tr,
+    .projects-table tbody th,
+    .projects-table td {
+        display: block;
+    }
+
+    .projects-table tbody th {
+        padding-bottom: 8px;
+        border-bottom: 0;
+    }
+
+    .projects-table td {
+        padding: 12px;
+        margin-bottom: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+    }
+
+    .projects-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
 }
 
 .oss-table {

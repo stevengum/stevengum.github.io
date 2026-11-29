@@ -1,0 +1,46 @@
+# Package download stats shown in the Projects table, keyed by project name
+# (must match `name` in projects.yml). Fetched by hand; update `fetched` when
+# the numbers are refreshed.
+fetched: 2026-11-29
+
+microsoft/botbuilder-js:
+  registry: npm
+  package: botbuilder
+  url: https://www.npmjs.com/package/botbuilder
+  stats_url: https://npmtrends.com/botbuilder
+  # api.npmjs.org/downloads/point/{last-week,last-year}/botbuilder
+  metrics:
+    - label: Weekly
+      value: "546,015"
+      note: Nov 22–28, 2026
+    - label: Last year
+      value: "17,486,329"
+      note: Nov 29, 2025 – Nov 28, 2026
+
+microsoft/botbuilder-dotnet:
+  registry: NuGet
+  package: Microsoft.Bot.Builder
+  url: https://www.nuget.org/packages/Microsoft.Bot.Builder
+  stats_url: https://www.nuget.org/stats/packages/Microsoft.Bot.Builder?groupby=Version
+  # Last 6 weeks: nuget.org/stats/reports/packages/Microsoft.Bot.Builder (Total).
+  # Total: package page (nuget.org rounds it).
+  metrics:
+    - label: Last 6 weeks
+      value: "670,315"
+    - label: Total
+      value: "16.0M"
+
+microsoft/botbuilder-python:
+  registry: PyPI
+  package: botbuilder-core
+  url: https://pypi.org/project/botbuilder-core/
+  stats_url: https://pypistats.org/packages/botbuilder-core
+  # pypistats.org API, mirrors excluded. 6 months = sum of the daily rows
+  # pypistats keeps (Jun 1 – Nov 28, 2026).
+  metrics:
+    - label: Last week
+      value: "378,150"
+    - label: Last month
+      value: "1,423,587"
+    - label: Last 6 months
+      value: "7,514,219"

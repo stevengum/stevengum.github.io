@@ -54,15 +54,42 @@ sections:
 
       <section id="projects">
         <h2>Projects</h2>
-        <div class="cards">
-          {%- for project in site.data.projects %}
-          <article class="card">
-            <h3><a href="{{ project.url }}">{{ project.name }}</a></h3>
-            <p class="meta">{% if project.contributions_url %}<a href="{{ project.contributions_url }}">{{ project.role }}</a>{% else %}{{ project.role }}{% endif %} · {{ project.language }}</p>
-            <p>{{ project.summary }}</p>
-          </article>
-          {%- endfor %}
-        </div>
+        {%- assign downloads = site.data.downloads %}
+        <table class="projects-table">
+          <thead>
+            <tr>
+              <th scope="col">Project</th>
+              <th scope="col">Downloads <span class="muted">(fetched {{ downloads.fetched | date: '%b %-d, %Y' }})</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for project in site.data.projects %}
+            {%- assign pkg = downloads[project.name] %}
+            <tr>
+              <th scope="row" class="project-cell">
+                <h3><a href="{{ project.url }}">{{ project.name }}</a></h3>
+                <p class="meta">{% if project.contributions_url %}<a href="{{ project.contributions_url }}">{{ project.role }}</a>{% else %}{{ project.role }}{% endif %} · {{ project.language }}</p>
+                <p>{{ project.summary }}</p>
+              </th>
+              <td class="downloads-cell" data-label="Downloads, fetched {{ downloads.fetched | date: '%b %-d, %Y' }}">
+                {%- if pkg %}
+                <p class="meta"><a href="{{ pkg.url }}">{{ pkg.package }}</a> on {{ pkg.registry }} · <a href="{{ pkg.stats_url }}">stats</a></p>
+                <dl class="download-stats">
+                  {%- for metric in pkg.metrics %}
+                  <div>
+                    <dt>{{ metric.label }}</dt>
+                    <dd>{{ metric.value }}{% if metric.note %} <span class="muted">({{ metric.note }})</span>{% endif %}</dd>
+                  </div>
+                  {%- endfor %}
+                </dl>
+                {%- else %}
+                <p class="muted">No download stats</p>
+                {%- endif %}
+              </td>
+            </tr>
+            {%- endfor %}
+          </tbody>
+        </table>
       </section>
 
       {%- assign oss = site.data.contributions %}
